@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en-IN">
 <head>
@@ -49,23 +48,26 @@
     <link rel="stylesheet" href="{{ asset('css/pillai.css') }}">
 
     {{-- Structured Data: Online Store --}}
+    @php
+        $onlineStoreSchema = [
+            '@context' => 'https://schema.org',
+            '@type' => 'OnlineStore',
+            'name' => 'Pillai Mart',
+            'url' => url('/'),
+            'logo' => asset('images/logo.jpeg'),
+            'description' => 'Online shopping for groceries, fresh vegetables, fruits, household products and daily essentials.',
+            'areaServed' => [
+                '@type' => 'City',
+                'name' => 'Trichy',
+                'containedInPlace' => [
+                    '@type' => 'State',
+                    'name' => 'Tamil Nadu',
+                ],
+            ],
+        ];
+    @endphp
     <script type="application/ld+json">
-    @json([
-        '@context' => 'https://schema.org',
-        '@type' => 'OnlineStore',
-        'name' => 'Pillai Mart',
-        'url' => url('/'),
-        'logo' => asset('images/logo.jpeg'),
-        'description' => 'Online shopping for groceries, fresh vegetables, fruits, household products and daily essentials.',
-        'areaServed' => [
-            '@type' => 'City',
-            'name' => 'Trichy',
-            'containedInPlace' => [
-                '@type' => 'State',
-                'name' => 'Tamil Nadu'
-            ]
-        ]
-    ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)
+{!! json_encode($onlineStoreSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}
     </script>
 
     @stack('head')
