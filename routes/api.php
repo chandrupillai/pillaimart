@@ -8,7 +8,8 @@ Route::prefix('v1')->group(function () {
     // Public auth endpoints (Web & Mobile)
     Route::post('/auth/register', [AuthController::class, 'register']);
     Route::post('/auth/login', [AuthController::class, 'login']);
-
+Route::post('/auth/otp/send', [AuthController::class, 'sendOtp'])->middleware('throttle:6,1');
+    Route::post('/auth/otp/verify', [AuthController::class, 'verifyOtp'])->middleware('throttle:10,1');
     // Authenticated endpoints (all roles)
     Route::middleware('auth:sanctum')->group(function () {
         Route::get('/auth/me', [AuthController::class, 'me']);
